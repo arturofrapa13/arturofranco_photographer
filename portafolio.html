@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Arturo Franco Photographer &amp; Videographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header id="navbar" class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco" class="nav-logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html" class="active-link">Portfolio</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="index.html#servicios">Servicios</a>
+    </nav>
+    <a href="index.html#contacto" class="btn-pill">Reservar fecha</a>
+  </header>
+
+  <!-- ENCABEZADO DEL PORTAFOLIO -->
+  <section class="page-header" data-theme="dark">
+    <div class="container reveal">
+      <span class="eyebrow">ARCHIVO SELECCIONADO</span>
+      <h1>Portfolio <em>Fotográfico</em></h1>
+      <p>Explora cada colección por especialidad o visualiza la galería completa.</p>
+
+      <!-- BARRA DE FILTROS -->
+      <div class="filter-bar center-filters" id="filter-bar">
+        <button class="filter-btn active" data-filter="todos">Todas las categorías</button>
+        <button class="filter-btn" data-filter="boda">Boda</button>
+        <button class="filter-btn" data-filter="xv">XV Años</button>
+        <button class="filter-btn" data-filter="graduaciones">Graduaciones</button>
+        <button class="filter-btn" data-filter="estudio">Sesiones de Estudio</button>
+        <button class="filter-btn" data-filter="religion">Religión</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENEDOR DIVIDIDO POR SECCIONES -->
+  <main class="portfolio-main" data-theme="dark">
+    <div class="container">
+
+      <!-- SECCIÓN: BODA -->
+      <section class="category-block" data-category-section="boda">
+        <div class="category-head">
+          <span class="mono-label">01 / COLECCIÓN</span>
+          <h2>Boda</h2>
+        </div>
+        <div class="masonry-grid" id="grid-boda"></div>
+      </section>
+
+      <!-- SECCIÓN: XV AÑOS -->
+      <section class="category-block" data-category-section="xv">
+        <div class="category-head">
+          <span class="mono-label">02 / COLECCIÓN</span>
+          <h2>XV Años</h2>
+        </div>
+        <div class="masonry-grid" id="grid-xv"></div>
+      </section>
+
+      <!-- SECCIÓN: GRADUACIONES -->
+      <section class="category-block" data-category-section="graduaciones">
+        <div class="category-head">
+          <span class="mono-label">03 / COLECCIÓN</span>
+          <h2>Graduaciones</h2>
+        </div>
+        <div class="masonry-grid" id="grid-graduaciones"></div>
+      </section>
+
+      <!-- SECCIÓN: SESIONES DE ESTUDIO -->
+      <section class="category-block" data-category-section="estudio">
+        <div class="category-head">
+          <span class="mono-label">04 / COLECCIÓN</span>
+          <h2>Sesiones de Estudio</h2>
+        </div>
+        <div class="masonry-grid" id="grid-estudio"></div>
+      </section>
+
+      <!-- SECCIÓN: RELIGIÓN -->
+      <section class="category-block" data-category-section="religion">
+        <div class="category-head">
+          <span class="mono-label">05 / COLECCIÓN</span>
+          <h2>Religión</h2>
+        </div>
+        <div class="masonry-grid" id="grid-religion"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
+    <p>&copy; <span id="year"></span> Arturo Franco — Photographer &amp; Videographer. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lb-close" class="lb-close" aria-label="Cerrar">&times;</button>
+    <button id="lb-prev" class="lb-nav lb-prev" aria-label="Anterior">&#8592;</button>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-caption">
+        <h3 id="lb-title"></h3>
+        <p id="lb-meta"></p>
+      </div>
+    </div>
+    <button id="lb-next" class="lb-nav lb-next" aria-label="Siguiente">&#8594;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

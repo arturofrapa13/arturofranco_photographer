@@ -1,0 +1,82 @@
+[
+  {
+    "titulo": "Ceremonia al atardecer",
+    "categoria": "boda",
+    "imagen": "assets/fotos/boda-01.webp",
+    "equipo": "50mm f/1.4",
+    "lugar": "Antigua Guatemala",
+    "destacada": true
+  },
+  {
+    "titulo": "Promesa y brindis",
+    "categoria": "boda",
+    "imagen": "assets/fotos/boda-02.webp",
+    "equipo": "85mm f/1.8",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Sesión previa en locación",
+    "categoria": "xv",
+    "imagen": "assets/fotos/xv-01.webp",
+    "equipo": "85mm f/1.8",
+    "lugar": "Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Entrada y celebración",
+    "categoria": "xv",
+    "imagen": "assets/fotos/xv-02.webp",
+    "equipo": "24-70mm f/2.8",
+    "lugar": "Zacapa",
+    "destacada": false
+  },
+  {
+    "titulo": "Cierre de promoción",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/graduacion-01.webp",
+    "equipo": "24-70mm f/2.8",
+    "lugar": "Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Retrato de graduación",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/graduacion-02.webp",
+    "equipo": "85mm f/1.8",
+    "lugar": "Oriente de Guatemala",
+    "destacada": false
+  },
+  {
+    "titulo": "Retrato editorial en estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/estudio-01.webp",
+    "equipo": "85mm f/2.0 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": true
+  },
+  {
+    "titulo": "Luz y sombra en clave baja",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/estudio-02.webp",
+    "equipo": "50mm f/1.8 · Flash de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Confirmación Huberth",
+    "categoria": "religion",
+    "imagen": "assets/fotos/ConfirmacionHuberth.webp",
+    "equipo": "18-55mm f/5.6",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Viernes Santo - Vista Drone",
+    "categoria": "religion",
+    "imagen": "assets/fotos/ViernesSantoDrone.jpg",
+    "equipo": "Drone DJI Mini 2",
+    "lugar": "Chiquimula",
+    "destacada": false
+  }
+]

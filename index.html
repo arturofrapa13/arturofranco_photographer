@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arturo Franco — Photographer &amp; Videographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="preloader-logo" />
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header id="navbar" class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco" class="nav-logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active-link">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+    </nav>
+    <a href="#contacto" class="btn-pill">Reservar fecha</a>
+  </header>
+
+  <!-- HERO OSCURO -->
+  <section id="inicio" class="hero" data-theme="dark">
+    <div class="hero-floating-cards" id="hero-cards"></div>
+    <div class="hero-content reveal">
+      <span class="eyebrow">PHOTOGRAPHER &amp; VIDEOGRAPHER</span>
+      <h1>CADA INSTANTE <em>merece</em> SER ETERNO.</h1>
+      <p>Documentamos bodas, XV años, graduaciones, ceremonias religiosas y sesiones de estudio con estética editorial y narrativa audiovisual.</p>
+      <div class="hero-actions">
+        <a href="portafolio.html" class="btn-accent">Explorar portafolio</a>
+        <a href="sobre-mi.html" class="btn-ghost">Conocer mi trabajo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFIESTO -->
+  <section id="manifiesto" class="manifesto" data-theme="light">
+    <div class="container reveal">
+      <span class="mono-label">ENFOQUE VISUAL</span>
+      <div class="manifesto-box">
+        <span class="tag tag-1">Fotografía editorial</span>
+        <span class="tag tag-2">Narrativa audiovisual</span>
+        <span class="tag tag-3">Luz &amp; movimiento</span>
+        <h2 class="manifesto-text">
+          CADA HISTORIA TIENE SU PROPIO RITMO. UNA MIRADA HONESTA QUE COMBINA FOTOGRAFÍA Y VIDEO PARA CONVERTIR INSTANTES IRREPETIBLES EN MEMORIA VIVA.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS / ACCESO DIRECTO A CATEGORÍAS -->
+  <section id="servicios" class="services" data-theme="warm">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono-label">COLECCIONES</span>
+          <h2>Especialidades</h2>
+        </div>
+        <p>Selecciona una categoría para explorar trabajos recientes o solicita una cotización personalizada.</p>
+      </div>
+      <div class="services-track reveal">
+        <a href="portafolio.html?cat=boda" class="service-card card-link">
+          <span class="card-num">01</span>
+          <h3>Boda</h3>
+          <p>Cobertura fotográfica y película de boda, capturando cada emoción desde los preparativos hasta la celebración.</p>
+          <span class="card-cta">Ver galería &rarr;</span>
+        </a>
+        <a href="portafolio.html?cat=xv" class="service-card card-link">
+          <span class="card-num">02</span>
+          <h3>XV Años</h3>
+          <p>Sesiones previas en locación, retrato editorial y cobertura completa del evento con estética atemporal.</p>
+          <span class="card-cta">Ver galería &rarr;</span>
+        </a>
+        <a href="portafolio.html?cat=graduaciones" class="service-card card-link">
+          <span class="card-num">03</span>
+          <h3>Graduaciones</h3>
+          <p>Retratos individuales, togas en locación, sesiones grupales y recuerdos de cierre de etapa académica.</p>
+          <span class="card-cta">Ver galería &rarr;</span>
+        </a>
+        <a href="portafolio.html?cat=estudio" class="service-card card-link">
+          <span class="card-num">04</span>
+          <h3>Sesiones de Estudio</h3>
+          <p>Iluminación controlada, retrato artístico, marca personal y composiciones limpias de alto contraste.</p>
+          <span class="card-cta">Ver galería &rarr;</span>
+        </a>
+        <a href="portafolio.html?cat=religion" class="service-card card-link">
+          <span class="card-num">05</span>
+          <h3>Religión</h3>
+          <p>Bautizos, primeras comuniones, confirmaciones y ceremonias sacramentales documentadas con respeto y sensibilidad.</p>
+          <span class="card-cta">Ver galería &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact" data-theme="dark">
+    <div class="container contact-grid reveal">
+      <form id="contact-form" class="contact-form">
+        <input type="text" name="nombre" placeholder="Tu nombre" required />
+        <input type="email" name="email" placeholder="Correo electrónico" required />
+        <select name="servicio" required>
+          <option value="" disabled selected>Selecciona el tipo de sesión o evento</option>
+          <option value="Boda">Boda</option>
+          <option value="XV Años">XV Años</option>
+          <option value="Graduaciones">Graduaciones</option>
+          <option value="Sesiones de Estudio">Sesiones de Estudio</option>
+          <option value="Religión">Religión (Bautizo, Comunión, Ceremonia)</option>
+        </select>
+        <textarea name="mensaje" rows="4" placeholder="Cuéntame fecha, lugar e idea de tu proyecto..." required></textarea>
+        <button type="submit" class="btn-accent">Enviar solicitud</button>
+        <p id="form-status" class="form-status"></p>
+      </form>
+
+      <div class="contact-copy">
+        <span class="mono-label">HABLEMOS</span>
+        <h2>TODA GRAN HISTORIA EMPIEZA CON UNA CONVERSACIÓN.</h2>
+        <p>Escríbeme para verificar disponibilidad de fechas y recibir información sobre paquetes de fotografía y video.</p>
+        <ul class="contact-details">
+          <li><strong>Ubicación:</strong> Chiquimula y todo el oriente de Guatemala</li>
+          <li><strong>Especialidad:</strong> Fotografía &amp; Producción Audiovisual</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
+    <p>&copy; <span id="year"></span> Arturo Franco — Photographer &amp; Videographer. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
