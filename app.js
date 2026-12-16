@@ -8,18 +8,18 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Ocultar preloader de forma segura (con load + respaldo por tiempo)
+  // 1. Ocultar preloader con seguridad (load + readyState + respaldo por tiempo)
   function ocultarPreloader() {
-    if (!preloader) return;
+    if (!preloader || preloader.classList.contains('hidden')) return;
     preloader.classList.add('hidden');
     preloader.style.pointerEvents = 'none';
   }
 
   if (preloader) {
     if (document.readyState === 'complete') {
-      setTimeout(ocultarPreloader, 400);
+      setTimeout(ocultarPreloader, 350);
     } else {
-      window.addEventListener('load', () => setTimeout(ocultarPreloader, 400), { once: true });
+      window.addEventListener('load', () => setTimeout(ocultarPreloader, 350), { once: true });
     }
     setTimeout(ocultarPreloader, 2200);
   }
@@ -37,23 +37,56 @@ document.addEventListener('DOMContentLoaded', () => {
     religion: 'RELIGIÓN'
   };
 
-  // Cargar data.json en páginas que usen tarjetas flotantes o galería
+  function escaparHTML(texto = '') {
+    return String(texto)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function evaluarOrientacionImagen(img) {
+    const card = img.closest('.photo-card');
+    if (!card || !img.naturalWidth || !img.naturalHeight) return;
+    card.classList.toggle('is-vertical', img.naturalHeight > img.naturalWidth);
+  }
+
+  function configurarOrientaciones(contenedor) {
+    if (!contenedor) return;
+    const imgs = contenedor.querySelectorAll('.photo-card img');
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        evaluarOrientacionImagen(img);
+      } else {
+        img.addEventListener('load', () => evaluarOrientacionImagen(img), { once: true });
+      }
+    });
+  }
+
+  // 2. Cargar catálogo desde data.json (o FOTOS_DATA si existe)
   async function cargarCatalogo() {
     const tieneGaleria = Boolean(document.querySelector('.portfolio-main'));
     if (!heroCards && !tieneGaleria) return;
 
     try {
-      const res = await fetch('data.json', { cache: 'no-store' });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} al cargar data.json`);
+      let data;
+
+      if (typeof window.FOTOS_DATA !== 'undefined' && Array.isArray(window.FOTOS_DATA)) {
+        data = window.FOTOS_DATA;
+      } else {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} al cargar data.json`);
+        }
+        data = await res.json();
       }
 
-      const data = await res.json();
       if (!Array.isArray(data)) {
-        throw new Error('data.json debe contener un arreglo [ ... ]');
+        throw new Error('El catálogo debe ser un arreglo [ ... ]');
       }
 
-      todasLasFotos = data;
+      todasLasFotos = data.filter((item) => item && typeof item === 'object' && item.imagen);
 
       if (heroCards) {
         renderHeroCards(todasLasFotos);
@@ -67,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         aplicarFiltroCategoria(catInicial);
       }
     } catch (err) {
-      console.error('Error cargando data.json:', err);
+      console.error('Error cargando el catálogo de fotos:', err);
       if (tieneGaleria) {
         const primerGrid = document.getElementById('grid-boda');
         if (primerGrid) {
@@ -77,8 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 3. Tarjetas flotantes del Hero en index.html
   function renderHeroCards(fotos) {
-    const destacadas = fotos.filter(f => f && f.destacada && f.imagen).slice(0, 4);
+    const destacadas = fotos.filter((f) => Boolean(f.destacada)).slice(0, 4);
     const posiciones = [
       'top: 14%; left: 6%; transform: rotate(-7deg);',
       'top: 16%; right: 7%; transform: rotate(6deg);',
@@ -88,82 +122,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
     heroCards.innerHTML = destacadas.map((foto, i) => `
       <div class="float-card" style="${posiciones[i] || ''}">
-        <img src="${foto.imagen}" alt="${foto.titulo || 'Fotografía destacada'}">
+        <img src="${escaparHTML(foto.imagen)}" alt="${escaparHTML(foto.titulo || 'Fotografía destacada')}">
       </div>
     `).join('');
   }
 
+  // 4. Renderizar secciones en portafolio.html
   function renderSeccionesPortafolio(fotos) {
-    CATEGORIAS.forEach(cat => {
+    CATEGORIAS.forEach((cat) => {
       const contenedor = document.getElementById(`grid-${cat}`);
       if (!contenedor) return;
 
-      const fotosCat = fotos.filter(f => (f.categoria || '').toLowerCase() === cat);
+      const fotosCat = fotos.filter((f) => (f.categoria || '').toLowerCase() === cat);
       if (!fotosCat.length) {
         contenedor.innerHTML = '<p style="color:#8A8A85; font-size:0.9rem;">Próximamente nuevas fotografías en esta colección.</p>';
         return;
       }
 
-      contenedor.innerHTML = fotosCat.map(foto => {
+      contenedor.innerHTML = fotosCat.map((foto) => {
         const globalIndex = fotos.indexOf(foto);
         return `
           <article class="photo-card" data-global-index="${globalIndex}">
-            <img src="${foto.imagen}" alt="${foto.titulo || cat}" loading="lazy">
+            <img src="${escaparHTML(foto.imagen)}" alt="${escaparHTML(foto.titulo || cat)}" loading="lazy">
             <div class="photo-overlay">
-              <span>${foto.equipo || ''}</span>
-              <h3>${foto.titulo || ''}</h3>
+              <span>${escaparHTML(foto.equipo || '')}</span>
+              <h3>${escaparHTML(foto.titulo || '')}</h3>
             </div>
           </article>
         `;
       }).join('');
+
+      configurarOrientaciones(contenedor);
     });
 
-    document.querySelectorAll('.photo-card').forEach(card => {
+    document.querySelectorAll('.photo-card').forEach((card) => {
       card.addEventListener('click', () => {
         const idx = Number(card.dataset.globalIndex);
-        abrirLightbox(idx);
+        if (!Number.isNaN(idx)) {
+          abrirLightbox(idx);
+        }
       });
     });
   }
 
-  // Filtros en portafolio.html
+  // 5. Filtros de categoría
   const filterBtns = document.querySelectorAll('.filter-btn');
   const categoryBlocks = document.querySelectorAll('.category-block');
 
   function aplicarFiltroCategoria(categoria) {
-    filterBtns.forEach(btn => {
+    filterBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.filter === categoria);
     });
 
-    categoryBlocks.forEach(block => {
+    categoryBlocks.forEach((block) => {
       const secCat = block.dataset.categorySection;
-      if (categoria === 'todos' || secCat === categoria) {
-        block.classList.remove('hidden-section');
-      } else {
-        block.classList.add('hidden-section');
+      const mostrar = categoria === 'todos' || secCat === categoria;
+      block.classList.toggle('hidden-section', !mostrar);
+      if (mostrar) {
+        configurarOrientaciones(block);
       }
     });
 
     listaLightbox = categoria === 'todos'
       ? [...todasLasFotos]
-      : todasLasFotos.filter(f => (f.categoria || '').toLowerCase() === categoria);
+      : todasLasFotos.filter((f) => (f.categoria || '').toLowerCase() === categoria);
   }
 
-  filterBtns.forEach(btn => {
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter || 'todos';
+      const cat = (btn.dataset.filter || 'todos').toLowerCase();
       aplicarFiltroCategoria(cat);
-      const url = new URL(window.location.href);
-      if (cat === 'todos') {
-        url.searchParams.delete('cat');
-      } else {
-        url.searchParams.set('cat', cat);
+
+      try {
+        const url = new URL(window.location.href);
+        if (cat === 'todos') {
+          url.searchParams.delete('cat');
+        } else {
+          url.searchParams.set('cat', cat);
+        }
+        window.history.replaceState({}, '', url);
+      } catch (_) {
+        // Ignorar si el historial no permite replaceState en algún entorno
       }
-      window.history.replaceState({}, '', url);
     });
   });
 
-  // Lightbox (solo si existe en la página actual)
+  // 6. Lightbox
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
@@ -180,21 +224,28 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarLightbox();
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
 
   function cerrarLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
   function actualizarLightbox() {
     const item = listaLightbox[indiceActual];
     if (!item || !lbImg) return;
+
     const catKey = (item.categoria || '').toLowerCase();
     lbImg.src = item.imagen;
     lbImg.alt = item.titulo || '';
-    if (lbTitle) lbTitle.textContent = item.titulo || '';
+
+    if (lbTitle) {
+      lbTitle.textContent = item.titulo || '';
+    }
+
     if (lbMeta) {
       const partes = [
         NOMBRES_CATEGORIA[catKey] || '',
@@ -205,38 +256,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function fotoAnterior() {
+    if (!listaLightbox.length) return;
+    indiceActual = (indiceActual - 1 + listaLightbox.length) % listaLightbox.length;
+    actualizarLightbox();
+  }
+
+  function fotoSiguiente() {
+    if (!listaLightbox.length) return;
+    indiceActual = (indiceActual + 1) % listaLightbox.length;
+    actualizarLightbox();
+  }
+
   if (lightbox && lbClose && lbPrev && lbNext) {
     lbClose.addEventListener('click', cerrarLightbox);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) cerrarLightbox();
     });
-    lbPrev.addEventListener('click', () => {
-      if (!listaLightbox.length) return;
-      indiceActual = (indiceActual - 1 + listaLightbox.length) % listaLightbox.length;
-      actualizarLightbox();
-    });
-    lbNext.addEventListener('click', () => {
-      if (!listaLightbox.length) return;
-      indiceActual = (indiceActual + 1) % listaLightbox.length;
-      actualizarLightbox();
-    });
+    lbPrev.addEventListener('click', fotoAnterior);
+    lbNext.addEventListener('click', fotoSiguiente);
+
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') cerrarLightbox();
-      if (e.key === 'ArrowLeft') lbPrev.click();
-      if (e.key === 'ArrowRight') lbNext.click();
+      if (e.key === 'ArrowLeft') fotoAnterior();
+      if (e.key === 'ArrowRight') fotoSiguiente();
     });
   }
 
-  // Adaptar navbar según tema claro/oscuro de la sección visible
+  // 7. Adaptar navbar según tema claro/oscuro de la sección visible
   const sections = document.querySelectorAll('section[data-theme], main[data-theme]');
+  let tickingScroll = false;
+
   function actualizarNavbarTema() {
     if (!navbar || !sections.length) return;
-    const scrollPos = window.scrollY + 90;
+    const scrollPos = window.scrollY + 95;
     let temaActual = sections[0].getAttribute('data-theme') || 'dark';
 
-    sections.forEach(sec => {
-      if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+    sections.forEach((sec) => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
         temaActual = sec.getAttribute('data-theme') || temaActual;
       }
     });
@@ -244,14 +304,23 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.toggle('light-mode', temaActual === 'light' || temaActual === 'warm');
   }
 
-  window.addEventListener('scroll', actualizarNavbarTema, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!tickingScroll) {
+      tickingScroll = true;
+      window.requestAnimationFrame(() => {
+        actualizarNavbarTema();
+        tickingScroll = false;
+      });
+    }
+  }, { passive: true });
+
   actualizarNavbarTema();
 
-  // Animación Reveal al hacer scroll
+  // 8. Animación Reveal al hacer scroll
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
@@ -259,18 +328,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.12 });
 
-    revealEls.forEach(el => observer.observe(el));
+    revealEls.forEach((el) => observer.observe(el));
   } else {
-    revealEls.forEach(el => el.classList.add('visible'));
+    revealEls.forEach((el) => el.classList.add('visible'));
   }
 
-  // Formulario de contacto
+  // 9. Formulario de contacto
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
+
   if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      const actionUrl = contactForm.getAttribute('action');
-      // Si no tiene acción externa configurada, evita recargar y muestra mensaje útil
+    contactForm.addEventListener('submit', (e) => {
+      const actionUrl = (contactForm.getAttribute('action') || '').trim();
       if (!actionUrl || actionUrl.includes('tu-correo')) {
         e.preventDefault();
         if (formStatus) {

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre mí — Arturo Franco Photographer &amp; Videographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ESTILOS EXCLUSIVOS E INNOVADORES PARA SOBRE-MI.HTML */
+    .about-hero-signature {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 9rem 5% 5rem;
+      background: radial-gradient(circle at 50% 35%, #262622 0%, #121212 72%);
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Marca de agua gigante sutil en el fondo */
+    .about-watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0.04;
+      transform: scale(1.35);
+    }
+    .about-watermark img {
+      width: min(900px, 95vw);
+      height: auto;
+    }
+
+    .about-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* TU LOGO EN GRANDE PROTAGONISTA */
+    .hero-big-logo {
+      width: clamp(240px, 42vw, 480px);
+      height: auto;
+      margin: 0.5rem 0 1.8rem;
+      filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.65));
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .about-hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+    }
+    .about-hero-subtitle em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .about-hero-lead {
+      color: #B5B5B0;
+      max-width: 620px;
+      font-size: 1.02rem;
+      margin-bottom: 2.2rem;
+    }
+
+    /* CINTA DINÁMICA (MARQUEE) */
+    .ticker-wrap {
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid #121212;
+      border-bottom: 1px solid #121212;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECCIÓN DE 3 FOTOS INTERACTIVAS + BIO EDITABLE */
+    .story-showcase {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 7rem 0;
+    }
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    /* BARAJA / ESCENARIO DE 3 FOTOS INTERACTIVAS */
+    .trio-stage {
+      position: relative;
+      height: 540px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+    .trio-card {
+      position: absolute;
+      width: min(330px, 76%);
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1E1E1E;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 24px 55px rgba(18, 18, 18, 0.25);
+      cursor: pointer;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  z-index 0.1s,
+                  filter 0.45s ease,
+                  border-color 0.35s ease;
+    }
+    .trio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .trio-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(18, 18, 18, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--text-light);
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(242, 183, 5, 0.35);
+    }
+    .trio-badge span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Posiciones dinámicas de las 3 tarjetas */
+    .trio-card[data-pos="center"] {
+      z-index: 3;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      border-color: var(--accent);
+      filter: grayscale(0%);
+    }
+    .trio-card[data-pos="left"] {
+      z-index: 2;
+      transform: translate3d(-26%, 18px, -80px) rotate(-8deg) scale(0.9);
+      filter: grayscale(45%) brightness(0.88);
+    }
+    .trio-card[data-pos="right"] {
+      z-index: 1;
+      transform: translate3d(26%, 24px, -120px) rotate(8deg) scale(0.88);
+      filter: grayscale(45%) brightness(0.85);
+    }
+    .trio-card:hover {
+      border-color: var(--accent);
+    }
+
+    /* Controles inferiores del trío de fotos */
+    .trio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+    .trio-dot {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .trio-dot.active, .trio-dot:hover {
+      background: var(--bg-dark);
+      color: var(--accent);
+      border-color: var(--bg-dark);
+    }
+
+    /* BLOQUE DE TEXTO BIO EDITABLE */
+    .bio-copy h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      color: var(--text-dark);
+    }
+    .bio-copy p {
+      color: #464642;
+      font-size: 1.02rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* TARJETAS DE DATOS / EQUIPO / FILOSOFÍA */
+    .pillars-section {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 6.5rem 0;
+      border-top: 1px solid var(--border-dark);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .pillar-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+    .pillar-card .mono-label {
+      margin-bottom: 0.6rem;
+    }
+    .pillar-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-light);
+    }
+    .pillar-card p {
+      color: #B5B5B0;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .story-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .trio-stage {
+        height: 440px;
+      }
+      .trio-card[data-pos="left"] {
+        transform: translate3d(-16%, 14px, -60px) rotate(-6deg) scale(0.9);
+      }
+      .trio-card[data-pos="right"] {
+        transform: translate3d(16%, 18px, -90px) rotate(6deg) scale(0.88);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header id="navbar" class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco" class="nav-logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="sobre-mi.html" class="active-link">Sobre mí</a>
+      <a href="opiniones.html">Opiniones</a>
+      <a href="index.html#servicios">Servicios</a>
+    </nav>
+    <a href="index.html#contacto" class="btn-pill">Reservar fecha</a>
+  </header>
+
+  <!-- 1. PORTADA DE IMPACTO CON TU LOGO EN GRANDE -->
+  <section class="about-hero-signature" data-theme="dark">
+    <div class="about-watermark" aria-hidden="true">
+      <img src="assets/Recurso 1.png" alt="" />
+    </div>
+
+    <div class="about-hero-inner reveal">
+      <span class="eyebrow">DETRÁS DEL LENTE &amp; LA NARRATIVA</span>
+
+      <!-- TU LOGO PROTAGONISTA EN GRANDE -->
+      <img
+        src="assets/Recurso 1.png"
+        alt="Arturo Franco - Photographer & Videographer"
+        class="hero-big-logo"
+      />
+
+      <!-- =========================================================
+           TEXTO EDITABLE 1: FRASE PRINCIPAL DE PRESENTACIÓN
+           ========================================================= -->
+      <h1 class="about-hero-subtitle">
+        Transformo instantes reales en <em>recuerdos visuales</em> con alma cinematográfica.
+      </h1>
+
+      <p class="about-hero-lead">
+        <!-- EDITA AQUÍ TU RESUMEN INICIAL -->
+        Fotógrafo y videógrafo en Chiquimula y todo el oriente de Guatemala. Especializado en bodas, XV años, graduaciones, ceremonias religiosas y retrato de estudio.
+      </p>
+
+      <div class="hero-actions">
+        <a href="portafolio.html" class="btn-accent">Explorar mi trabajo</a>
+        <a href="#mi-historia" class="btn-ghost">Conocer mi historia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CINTA DINÁMICA DE ESPECIALIDADES -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span>FOTOGRAFÍA EDITORIAL</span><span>•</span>
+      <span>PRODUCCIÓN AUDIOVISUAL</span><span>•</span>
+      <span>BODAS &amp; XV AÑOS</span><span>•</span>
+      <span>RETRATO EN ESTUDIO</span><span>•</span>
+      <span>TOMAS AÉREAS CON DRONE</span><span>•</span>
+      <span>CHIQUIMULA, GUATEMALA</span><span>•</span>
+      <!-- Duplicado para bucle continuo -->
+      <span>FOTOGRAFÍA EDITORIAL</span><span>•</span>
+      <span>PRODUCCIÓN AUDIOVISUAL</span><span>•</span>
+      <span>BODAS &amp; XV AÑOS</span><span>•</span>
+      <span>RETRATO EN ESTUDIO</span><span>•</span>
+      <span>TOMAS AÉREAS CON DRONE</span><span>•</span>
+      <span>CHIQUIMULA, GUATEMALA</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- 3. GALERÍA INTERACTIVA DE 3 FOTOS TUYAS + HISTORIA EDITABLE -->
+  <section id="mi-historia" class="story-showcase" data-theme="light">
+    <div class="container story-layout reveal">
+
+      <!-- COLUMNA IZQUIERDA: TUS 3 FOTOS INTERACTIVAS -->
+      <div>
+        <div class="trio-stage" id="trio-stage">
+          <!-- FOTO 1: Cambia la ruta "src" por tu primera foto -->
+          <div class="trio-card" data-pos="center" data-index="0">
+            <img src="assets/fotos/yo-1.webp" alt="Arturo Franco - Foto 1" />
+            <div class="trio-badge">
+              <span>01</span>
+              <small>En acción · Cobertura</small>
+            </div>
+          </div>
+
+          <!-- FOTO 2: Cambia la ruta "src" por tu segunda foto -->
+          <div class="trio-card" data-pos="left" data-index="1">
+            <img src="assets/fotos/yo-2.webp" alt="Arturo Franco - Foto 2" />
+            <div class="trio-badge">
+              <span>02</span>
+              <small>Retrato personal</small>
+            </div>
+          </div>
+
+          <!-- FOTO 3: Cambia la ruta "src" por tu tercera foto -->
+          <div class="trio-card" data-pos="right" data-index="2">
+            <img src="assets/fotos/yo-3.webp" alt="Arturo Franco - Foto 3" />
+            <div class="trio-badge">
+              <span>03</span>
+              <small>Detrás de cámara</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES PARA ALTERNAR ENTRE TUS 3 FOTOS -->
+        <div class="trio-controls">
+          <button type="button" class="trio-dot active" data-select="0">Foto 01</button>
+          <button type="button" class="trio-dot" data-select="1">Foto 02</button>
+          <button type="button" class="trio-dot" data-select="2">Foto 03</button>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: TU BIOGRAFÍA (100% EDITABLE) -->
+      <div class="bio-copy">
+        <span class="mono-label">MI HISTORIA</span>
+
+        <!-- =========================================================
+             TEXTO EDITABLE 2: TÍTULO Y PÁRRAFOS DE TU BIOGRAFÍA
+             ========================================================= -->
+        <h2>Hola, soy Arturo Franco.</h2>
+
+        <p>
+          <!-- PÁRRAFO 1: Cuéntales quién eres y cómo nació tu pasión por la foto y el video -->
+          Mi camino en la fotografía y el video nació de una obsesión sencilla: detener el tiempo en los momentos que más importan. Lo que comenzó explorando la luz y el encuadre se convirtió en mi forma de contar historias reales.
+        </p>
+
+        <p>
+          <!-- PÁRRAFO 2: Cuéntales cómo trabajas con tus clientes -->
+          Cuando estás frente a mi cámara, mi prioridad es que te sientas cómodo y auténtico. No busco poses rígidas ni sonrisas forzadas, sino capturar la emoción genuina de una boda, la ilusión de unos XV años, el orgullo de una graduación o la fuerza de un buen retrato en estudio.
+        </p>
+
+        <p>
+          <!-- PÁRRAFO 3: Tu toque técnico / audiovisual -->
+          Combino óptica luminosa, dirección de luz natural y artificial, y tomas aéreas para entregarte tanto fotografías atemporales como piezas en video con narrativa cinematográfica.
+        </p>
+
+        <div class="values-list">
+          <div class="value-item"><span>01</span><strong>MIRADA DOCUMENTAL Y HONESTA</strong></div>
+          <div class="value-item"><span>02</span><strong>ESTÉTICA EDITORIAL ATEMPORAL</strong></div>
+          <div class="value-item"><span>03</span><strong>FOTOGRAFÍA + VIDEO INTEGRAL</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. PILARES DE TRABAJO (TAMBIÉN EDITABLES) -->
+  <section class="pillars-section" data-theme="dark">
+    <div class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">FILOSOFÍA &amp; EQUIPO</span>
+          <h2>Lo que define cada proyecto</h2>
+        </div>
+        <p style="color: #B5B5B0; max-width: 400px;">
+          Cada sesión se planifica de forma personalizada para cuidar la luz, el ritmo y cada detalle.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="mono-label">01 / DIRECCIÓN</span>
+          <h3>Naturalidad ante todo</h3>
+          <p><!-- EDITA AQUÍ -->Te guío durante toda la sesión para que disfrutes el momento mientras capturo tus mejores expresiones sin estrés.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="mono-label">02 / TÉCNICA</span>
+          <h3>Óptica &amp; Luz Cuidada</h3>
+          <p><!-- EDITA AQUÍ -->Trabajo con lentes luminosos, iluminación portátil de estudio y drone para lograr resultados nítidos en cualquier escenario.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="mono-label">03 / ENTREGA</span>
+          <h3>Curaduría y Color</h3>
+          <p><!-- EDITA AQUÍ -->Cada imagen y clip pasa por un proceso dedicado de selección y etalonaje para mantener colores fieles y elegantes.</p>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 3.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="portafolio.html" class="btn-accent">Ver portafolio completo</a>
+        <a href="index.html#contacto" class="btn-ghost">Hablemos de tu evento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
+    <p>&copy; <span id="year"></span> Arturo Franco — Photographer &amp; Videographer. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Script interactivo exclusivo para rotar tus 3 fotos en sobre-mi.html
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = Array.from(document.querySelectorAll('.trio-card'));
+      const dots = Array.from(document.querySelectorAll('.trio-dot'));
+      let activeIndex = 0;
+
+      function updateTrio(newCenterIndex) {
+        activeIndex = newCenterIndex;
+        const total = cards.length;
+        const leftIndex = (activeIndex + 1) % total;
+        const rightIndex = (activeIndex + 2) % total;
+
+        cards.forEach((card, idx) => {
+          if (idx === activeIndex) card.setAttribute('data-pos', 'center');
+          else if (idx === leftIndex) card.setAttribute('data-pos', 'left');
+          else if (idx === rightIndex) card.setAttribute('data-pos', 'right');
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIndex);
+        });
+      }
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', () => updateTrio(idx));
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => updateTrio(idx));
+      });
+
+      // Rotación automática suave cada 5 segundos (se detiene si haces clic)
+      let autoRotate = setInterval(() => {
+        updateTrio((activeIndex + 1) % cards.length);
+      }, 5000);
+
+      document.getElementById('trio-stage')?.addEventListener('click', () => {
+        clearInterval(autoRotate);
+      });
+    });
+  </script>
+</body>
+</html>

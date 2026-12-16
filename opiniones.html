@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opiniones — Arturo Franco Photographer &amp; Videographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ESTILOS DEL MURO SOCIAL DE OPINIONES */
+    .wall-section {
+      background: var(--bg-dark);
+      padding: 4rem 0 7rem;
+      min-height: 70vh;
+    }
+
+    .wall-layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* COLUMNA IZQUIERDA: FORMULARIO TIPO PUBLICAR POST */
+    .composer-card {
+      position: sticky;
+      top: 6.2rem;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .composer-card h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text-light);
+    }
+
+    .composer-card p {
+      color: #A8A8A2;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .wall-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C8C8C2;
+      margin-bottom: 0.45rem;
+    }
+
+    .wall-form input,
+    .wall-form select,
+    .wall-form textarea {
+      width: 100%;
+      background: #141414;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .wall-form input:focus,
+    .wall-form select:focus,
+    .wall-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* SELECTOR INTERACTIVO DE 5 ESTRELLAS */
+    .star-picker {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #141414;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #4A4A46;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.18);
+    }
+
+    .star-btn.active {
+      color: var(--accent);
+      text-shadow: 0 0 14px rgba(242, 183, 5, 0.35);
+    }
+
+    .star-label-text {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .wall-feedback {
+      font-size: 0.85rem;
+      min-height: 1.2rem;
+      color: var(--accent);
+    }
+
+    /* COLUMNA DERECHA: RESUMEN + MURO / FEED */
+    .wall-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 1.25rem 1.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .rating-big {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .rating-stars-display {
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      font-size: 1rem;
+    }
+
+    .rating-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #A8A8A2;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* TARJETA INDIVIDUAL TIPO POST SOCIAL */
+    .post-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      animation: postAppear 0.45s ease;
+    }
+
+    .post-card:hover {
+      border-color: rgba(242, 183, 5, 0.45);
+    }
+
+    @keyframes postAppear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .author-meta h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .author-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #8A8A85;
+    }
+
+    .post-stars {
+      color: var(--accent);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .post-stars .empty-star {
+      color: #464642;
+    }
+
+    .post-body {
+      color: #E2E2DE;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .post-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: rgba(242, 183, 5, 0.1);
+      border: 1px solid rgba(242, 183, 5, 0.25);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .btn-delete-post {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #9A9A94;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete-post:hover {
+      border-color: #E05252;
+      color: #FF7878;
+    }
+
+    @media (max-width: 920px) {
+      .wall-layout {
+        grid-template-columns: 1fr;
+      }
+      .composer-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header id="navbar" class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco" class="nav-logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="opiniones.html" class="active-link">Opiniones</a>
+      <a href="index.html#servicios">Servicios</a>
+    </nav>
+    <a href="index.html#contacto" class="btn-pill">Reservar fecha</a>
+  </header>
+
+  <!-- ENCABEZADO -->
+  <section class="page-header" data-theme="dark">
+    <div class="container reveal">
+      <span class="eyebrow">EXPERIENCIAS REALES</span>
+      <h1>Muro de <em>Opiniones</em></h1>
+      <p>Comparte cómo fue tu experiencia trabajando conmigo y lee lo que otros clientes opinan sobre cada sesión y evento.</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL DEL MURO -->
+  <main class="wall-section" data-theme="dark">
+    <div class="container wall-layout">
+
+      <!-- FORMULARIO PARA PUBLICAR RESEÑA -->
+      <aside class="composer-card reveal">
+        <span class="mono-label">DEJA TU RESEÑA</span>
+        <h2>Publicar opinión</h2>
+        <p>Tu comentario ayuda a que más personas conozcan mi trabajo.</p>
+
+        <form id="review-form" class="wall-form">
+          <div class="field-group">
+            <label for="client-name">Tu nombre</label>
+            <input type="text" id="client-name" placeholder="Ej. Sofía Hernández" maxlength="60" required />
+          </div>
+
+          <div class="field-group">
+            <label for="service-type">Servicio realizado (opcional)</label>
+            <select id="service-type">
+              <option value="Sesión Fotográfica">Sesión Fotográfica</option>
+              <option value="Boda">Boda</option>
+              <option value="XV Años">XV Años</option>
+              <option value="Graduación">Graduación</option>
+              <option value="Sesión de Estudio">Sesión de Estudio</option>
+              <option value="Ceremonia Religiosa">Ceremonia Religiosa</option>
+              <option value="Video / Producción">Video / Producción</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Calificación</label>
+            <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+              <button type="button" class="star-btn active" data-value="1" aria-label="1 estrella">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="2" aria-label="2 estrellas">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="3" aria-label="3 estrellas">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="4" aria-label="4 estrellas">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="5" aria-label="5 estrellas">&#9733;</button>
+              <span class="star-label-text" id="star-label-text">5 / 5</span>
+            </div>
+            <input type="hidden" id="rating-value" value="5" />
+          </div>
+
+          <div class="field-group">
+            <label for="client-comment">Tu comentario</label>
+            <textarea id="client-comment" rows="4" placeholder="Cuéntanos qué tal te parecieron las fotos, el trato y la entrega..." maxlength="500" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-accent" id="submit-review-btn">Publicar en el muro</button>
+          <p class="wall-feedback" id="wall-feedback"></p>
+        </form>
+      </aside>
+
+      <!-- MURO / FEED DE PUBLICACIONES -->
+      <section aria-label="Publicaciones de clientes">
+        <div class="wall-stats-bar reveal">
+          <div class="rating-summary">
+            <span class="rating-big" id="avg-rating">5.0</span>
+            <div>
+              <div class="rating-stars-display" id="avg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <span class="rating-count" id="total-reviews">0 opiniones publicadas</span>
+            </div>
+          </div>
+          <span class="mono-label" style="margin:0;">MURO EN VIVO</span>
+        </div>
+
+        <div class="feed-list" id="feed-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
+    <p>&copy; <span id="year"></span> Arturo Franco — Photographer &amp; Videographer. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const SUPABASE_URL = 'https://hoidairmhtzssakvqnpg.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_AeTkvDFEGOXy4-b3wla5dw_0jePBPzA';
+
+      const STORAGE_KEY = 'af_muro_opiniones_v1';
+      const OWN_POSTS_KEY = 'af_mis_opiniones_ids_v1';
+
+      const RESENAS_INICIALES = [
+        {
+          id: 'seed_1',
+          nombre: 'Ana Sofía Picén',
+          servicio: 'XV Años',
+          estrellas: 5,
+          comentario: 'Excelente trabajo desde el primer momento. Nos hizo sentir súper cómodos durante toda la sesión y las fotos de la iglesia y exteriores quedaron increíbles.',
+          fecha: '10 dic 2026'
+        },
+        {
+          id: 'seed_2',
+          nombre: 'Jenifer López',
+          servicio: 'Graduación',
+          estrellas: 5,
+          comentario: 'Muy profesional, puntual y atento a cada detalle de luz y pose. La entrega fue rápida y la calidad de las fotografías superó lo que esperaba.',
+          fecha: '02 dic 2026'
+        }
+      ];
+
+      const starBtns = document.querySelectorAll('.star-btn');
+      const ratingInput = document.getElementById('rating-value');
+      const starLabelText = document.getElementById('star-label-text');
+      const reviewForm = document.getElementById('review-form');
+      const feedList = document.getElementById('feed-list');
+      const feedbackEl = document.getElementById('wall-feedback');
+      const avgRatingEl = document.getElementById('avg-rating');
+      const avgStarsEl = document.getElementById('avg-stars');
+      const totalReviewsEl = document.getElementById('total-reviews');
+
+      function getSupabaseHeaders(extra = {}) {
+        const headers = {
+          apikey: SUPABASE_ANON_KEY,
+          ...extra
+        };
+        if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+          headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+        }
+        return headers;
+      }
+
+      function pintarEstrellasSelector(valor) {
+        ratingInput.value = valor;
+        starLabelText.textContent = `${valor} / 5`;
+        starBtns.forEach((btn) => {
+          const v = Number(btn.dataset.value);
+          btn.classList.toggle('active', v <= valor);
+        });
+      }
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pintarEstrellasSelector(Number(btn.dataset.value));
+        });
+      });
+
+      function escapar(str = '') {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function obtenerIniciales(nombre) {
+        return nombre
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((p) => p[0]?.toUpperCase() || '')
+          .join('') || 'AF';
+      }
+
+      function renderEstrellasHTML(cantidad) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+          html += i <= cantidad
+            ? '<span>&#9733;</span>'
+            : '<span class="empty-star">&#9733;</span>';
+        }
+        return html;
+      }
+
+      function obtenerMisIds() {
+        try {
+          return JSON.parse(localStorage.getItem(OWN_POSTS_KEY) || '[]');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function guardarMiId(id) {
+        if (!id) return;
+        const ids = obtenerMisIds();
+        if (!ids.includes(String(id))) {
+          ids.push(String(id));
+          localStorage.setItem(OWN_POSTS_KEY, JSON.stringify(ids));
+        }
+      }
+
+      async function eliminarOpinion(postId) {
+        if (!postId) return;
+        if (!confirm('¿Seguro que deseas eliminar esta opinión?')) return;
+
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/opiniones?id=eq.${encodeURIComponent(postId)}`, {
+              method: 'DELETE',
+              headers: getSupabaseHeaders()
+            });
+            if (!res.ok) throw new Error('Error al eliminar en la nube');
+            await cargarOpiniones();
+            feedbackEl.textContent = 'Opinión eliminada.';
+            setTimeout(() => { feedbackEl.textContent = ''; }, 3000);
+            return;
+          } catch (err) {
+            console.error(err);
+            feedbackEl.textContent = 'No se pudo eliminar en este momento.';
+            return;
+          }
+        }
+
+        const actuales = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const filtradas = actuales.filter((item) => String(item.id) !== String(postId));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(filtradas));
+        renderMuro(filtradas);
+        feedbackEl.textContent = 'Opinión eliminada.';
+        setTimeout(() => { feedbackEl.textContent = ''; }, 3000);
+      }
+
+      async function cargarOpiniones() {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/opiniones?select=*&order=id.desc`, {
+              headers: getSupabaseHeaders()
+            });
+            if (res.ok) {
+              const datosNube = await res.json();
+              renderMuro(datosNube);
+              return;
+            }
+          } catch (e) {
+            console.error('Error conectando con Supabase:', e);
+          }
+        }
+
+        const guardadas = localStorage.getItem(STORAGE_KEY);
+        const lista = guardadas ? JSON.parse(guardadas) : RESENAS_INICIALES;
+        if (!guardadas) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(RESENAS_INICIALES));
+        }
+        renderMuro(lista);
+      }
+
+      function renderMuro(opiniones) {
+        if (!opiniones.length) {
+          feedList.innerHTML = '<p style="color:#8A8A85;">Aún no hay opiniones. ¡Sé el primero en dejar tu comentario!</p>';
+          avgRatingEl.textContent = '5.0';
+          totalReviewsEl.textContent = '0 opiniones publicadas';
+          return;
+        }
+
+        const suma = opiniones.reduce((acc, item) => acc + Number(item.estrellas || 5), 0);
+        const promedio = (suma / opiniones.length).toFixed(1);
+        avgRatingEl.textContent = promedio;
+        avgStarsEl.innerHTML = renderEstrellasHTML(Math.round(Number(promedio)));
+        totalReviewsEl.textContent = `${opiniones.length} ${opiniones.length === 1 ? 'opinión publicada' : 'opiniones publicadas'}`;
+
+        const misIds = obtenerMisIds();
+
+        feedList.innerHTML = opiniones.map((op) => {
+          const puedeBorrar = op.id && misIds.includes(String(op.id));
+          return `
+            <article class="post-card">
+              <div class="post-header">
+                <div class="post-author">
+                  <div class="author-avatar">${escapar(obtenerIniciales(op.nombre))}</div>
+                  <div class="author-meta">
+                    <h3>${escapar(op.nombre)}</h3>
+                    <span>${escapar(op.fecha || 'Reciente')}</span>
+                  </div>
+                </div>
+                <div class="post-stars" aria-label="${op.estrellas} de 5 estrellas">
+                  ${renderEstrellasHTML(Number(op.estrellas))}
+                </div>
+              </div>
+              <p class="post-body">${escapar(op.comentario)}</p>
+              <div class="post-footer">
+                ${op.servicio ? `<span class="post-tag">${escapar(op.servicio)}</span>` : '<span></span>'}
+                ${puedeBorrar
+                  ? `<button type="button" class="btn-delete-post" data-delete-id="${escapar(op.id)}">Eliminar</button>`
+                  : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        feedList.querySelectorAll('.btn-delete-post').forEach((btn) => {
+          btn.addEventListener('click', () => eliminarOpinion(btn.dataset.deleteId));
+        });
+      }
+
+      reviewForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nombre = document.getElementById('client-name').value.trim();
+        const servicio = document.getElementById('service-type').value;
+        const estrellas = Number(ratingInput.value) || 5;
+        const comentario = document.getElementById('client-comment').value.trim();
+
+        if (!nombre || !comentario) return;
+
+        const fechaHoy = new Date().toLocaleDateString('es-GT', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        const localId = 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const nuevoPost = { id: localId, nombre, servicio, estrellas, comentario, fecha: fechaHoy };
+
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          try {
+            const payloadNube = { nombre, servicio, estrellas, comentario, fecha: fechaHoy };
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/opiniones`, {
+              method: 'POST',
+              headers: getSupabaseHeaders({
+                'Content-Type': 'application/json',
+                Prefer: 'return=representation'
+              }),
+              body: JSON.stringify(payloadNube)
+            });
+            if (!res.ok) {
+              const detalle = await res.text();
+              throw new Error(`HTTP ${res.status}: ${detalle}`);
+            }
+            const creados = await res.json();
+            if (Array.isArray(creados) && creados[0]?.id) {
+              guardarMiId(creados[0].id);
+            }
+            await cargarOpiniones();
+          } catch (err) {
+            console.error('Error al publicar en Supabase:', err);
+            feedbackEl.textContent = 'No se pudo publicar en este momento. Intenta de nuevo.';
+            return;
+          }
+        } else {
+          const actuales = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          actuales.unshift(nuevoPost);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(actuales));
+          guardarMiId(localId);
+          renderMuro(actuales);
+        }
+
+        reviewForm.reset();
+        pintarEstrellasSelector(5);
+        feedbackEl.textContent = '¡Gracias! Tu opinión ya se publicó en el muro.';
+        setTimeout(() => { feedbackEl.textContent = ''; }, 4000);
+      });
+
+      cargarOpiniones();
+    });
+  </script>
+</body>
+</html>

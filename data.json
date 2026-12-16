@@ -5,7 +5,7 @@
     "imagen": "assets/fotos/boda-01.webp",
     "equipo": "50mm f/1.4",
     "lugar": "Antigua Guatemala",
-    "destacada": true
+    "destacada": false
   },
   {
     "titulo": "Promesa y brindis",
@@ -16,50 +16,146 @@
     "destacada": false
   },
   {
-    "titulo": "Sesión previa en locación",
+    "titulo": "XV Ana Sofía",
     "categoria": "xv",
-    "imagen": "assets/fotos/xv-01.webp",
-    "equipo": "85mm f/1.8",
+    "imagen": "assets/fotos/AnaSofia.jpg",
+    "equipo": "50mm f/1.8",
+    "lugar": "Iglesia 'El Calvario', Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Ofrenda - XV Ana Sofía",
+    "categoria": "xv",
+    "imagen": "assets/fotos/OfrendaXVAS.jpg",
+    "equipo": "18-135 mm f/2.8",
+    "lugar": "Iglesia 'El Calvario', Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "XV Ana Sofía",
+    "categoria": "xv",
+    "imagen": "assets/fotos/AnaSofia2.jpg",
+    "equipo": "50mm f/1.8",
+    "lugar": "Iglesia 'El Calvario', Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Florero",
+    "categoria": "xv",
+    "imagen": "assets/fotos/Florero.jpg",
+    "equipo": "24-70mm f/2.8",
+    "lugar": "Iglesia 'El Calvario', Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Vista a Jesús Del Calvario",
+    "categoria": "xv",
+    "imagen": "assets/fotos/Vista a JDC.jpg",
+    "equipo": "50mm f/2.8",
+    "lugar": "Iglesia 'El Calvario', Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Graduación Técnico Auditora Jeni",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/GraduacionJeni.jpeg",
+    "equipo": "50mm f/1.8",
     "lugar": "Chiquimula",
     "destacada": true
   },
   {
-    "titulo": "Entrada y celebración",
-    "categoria": "xv",
-    "imagen": "assets/fotos/xv-02.webp",
-    "equipo": "24-70mm f/2.8",
-    "lugar": "Zacapa",
-    "destacada": false
-  },
-  {
-    "titulo": "Cierre de promoción",
+    "titulo": "Nivea García - Graduación FAHUSAC",
     "categoria": "graduaciones",
-    "imagen": "assets/fotos/graduacion-01.webp",
-    "equipo": "24-70mm f/2.8",
+    "imagen": "assets/fotos/Nivea (1).jpg",
+    "equipo": "70-300mm f/5.6",
     "lugar": "Chiquimula",
-    "destacada": true
-  },
-  {
-    "titulo": "Retrato de graduación",
-    "categoria": "graduaciones",
-    "imagen": "assets/fotos/graduacion-02.webp",
-    "equipo": "85mm f/1.8",
-    "lugar": "Oriente de Guatemala",
     "destacada": false
   },
   {
-    "titulo": "Retrato editorial en estudio",
+    "titulo": "Nivea García - Graduación FAHUSAC",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Nivea (2).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Nivea García - Graduación FAHUSAC",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Nivea (3).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Marlon Franco - Graduación GALILEO",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Marlon.jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Andry Melissa - Graduación URegional",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Andry (1).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Grand Caporal, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Andry Melissa - Graduación URegional",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Andry (2).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Grand Caporal, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Andry Melissa - Graduación URegional",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Andry (3).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Grand Caporal, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Andry Melissa - Graduación URegional",
+    "categoria": "graduaciones",
+    "imagen": "assets/fotos/Andry (4).jpg",
+    "equipo": "70-300mm f/5.6",
+    "lugar": "Grand Caporal, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Desireh - Estudio",
     "categoria": "estudio",
-    "imagen": "assets/fotos/estudio-01.webp",
-    "equipo": "85mm f/2.0 · Luz de estudio",
+    "imagen": "assets/fotos/Desireh.jpg",
+    "equipo": "18-135 mm f/2.8 · Luz de estudio",
     "lugar": "Estudio",
-    "destacada": true
+    "destacada": false
   },
   {
-    "titulo": "Luz y sombra en clave baja",
+    "titulo": "Desireh - Estudio",
     "categoria": "estudio",
-    "imagen": "assets/fotos/estudio-02.webp",
-    "equipo": "50mm f/1.8 · Flash de estudio",
+    "imagen": "assets/fotos/Desireh (1).jpg",
+    "equipo": "18-135 mm f/2.8 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Desireh - Estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Desireh (2).jpg",
+    "equipo": "18-135 mm f/2.8 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Desireh - Estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Desireh (3).jpg",
+    "equipo": "18-135 mm f/2.8 · Luz de estudio",
     "lugar": "Estudio",
     "destacada": false
   },
@@ -77,6 +173,62 @@
     "imagen": "assets/fotos/ViernesSantoDrone.jpg",
     "equipo": "Drone DJI Mini 2",
     "lugar": "Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (1).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (2).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (3).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (4).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (5).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (6).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
+    "destacada": false
+  },
+  {
+    "titulo": "Acto Penitencial",
+    "categoria": "religion",
+    "imagen": "assets/fotos/AP26 (7).jpg",
+    "equipo": "18-135mm f/4.0",
+    "lugar": "CAP, Chiquimula",
     "destacada": false
   }
 ]
