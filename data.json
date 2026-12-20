@@ -1,8 +1,8 @@
 [
   {
-    "titulo": "Ceremonia al atardecer",
+    "titulo": "Anillo - Antigua Guatemala",
     "categoria": "boda",
-    "imagen": "assets/fotos/boda-01.webp",
+    "imagen": "assets/fotos/anillo.jpg",
     "equipo": "50mm f/1.4",
     "lugar": "Antigua Guatemala",
     "destacada": false
@@ -157,6 +157,62 @@
     "imagen": "assets/fotos/Desireh (3).jpg",
     "equipo": "18-135 mm f/2.8 · Luz de estudio",
     "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Karla Kotto - Estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/KK1.jpg",
+    "equipo": "18-135 mm f/4.0 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Karla Kotto - Estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/KK2.jpg",
+    "equipo": "18-135 mm f/4.0 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Karla Kotto - Estudio",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/KK3.jpg",
+    "equipo": "18-135 mm f/4.0 · Luz de estudio",
+    "lugar": "Estudio",
+    "destacada": false
+  },
+  {
+    "titulo": "Nataly Palma - Exterior",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Naty.jpg",
+    "equipo": "50 mm f/1.8 · Luz Natural",
+    "lugar": "Jardines del Pilar",
+    "destacada": false
+  },
+  {
+    "titulo": "Sarita Palma - Exterior",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Sarita.jpg",
+    "equipo": "50 mm f/1.8 · Luz Natural",
+    "lugar": "Jardines del Pilar",
+    "destacada": false
+  },
+  {
+    "titulo": "Ayari Galicia - Exterior",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Ayari Galicia.jpg",
+    "equipo": "50 mm f/1.8 · Luz Natural",
+    "lugar": "Iglesia Antigua - Señorita FAHUSAC",
+    "destacada": false
+  },
+  {
+    "titulo": "Ayari Galicia - Exterior",
+    "categoria": "estudio",
+    "imagen": "assets/fotos/Ayari Galicia2.jpg",
+    "equipo": "50 mm f/1.8 · Luz Natural",
+    "lugar": "Iglesia Antigua - Señorita FAHUSAC",
     "destacada": false
   },
   {
