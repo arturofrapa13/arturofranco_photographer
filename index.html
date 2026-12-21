@@ -8,8 +8,248 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* PORTADA / INTRO CINEMATOGRÁFICA (3-4s) */
+    .intro-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #0B0B0B;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.75s ease;
+    }
+
+    .intro-cover.exit {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(11, 11, 11, 0.25) 0%, rgba(11, 11, 11, 0.92) 78%),
+        linear-gradient(to bottom, rgba(11, 11, 11, 0.75), rgba(11, 11, 11, 0.88));
+      z-index: 2;
+    }
+
+    .intro-shutter-flash {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .intro-cover.flash .intro-shutter-flash {
+      animation: shutterPulse 0.42s ease-out forwards;
+    }
+
+    @keyframes shutterPulse {
+      0% { opacity: 0.42; }
+      100% { opacity: 0; }
+    }
+
+    .intro-collage {
+      position: absolute;
+      inset: -6%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 0.85rem;
+      padding: 0.85rem;
+      z-index: 1;
+    }
+
+    .intro-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(242, 183, 5, 0.22);
+      opacity: 0;
+      transform: scale(1.14) translateY(18px);
+      animation: tileReveal 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .intro-tile:nth-child(1) { animation-delay: 0.1s; }
+    .intro-tile:nth-child(2) { animation-delay: 0.24s; }
+    .intro-tile:nth-child(3) { animation-delay: 0.38s; }
+    .intro-tile:nth-child(4) { animation-delay: 0.52s; }
+
+    @keyframes tileReveal {
+      to {
+        opacity: 0.55;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .intro-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(0.92);
+      animation: slowKenBurns 4.2s ease-out forwards;
+    }
+
+    @keyframes slowKenBurns {
+      0% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .intro-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 720px;
+    }
+
+    .intro-logo {
+      width: clamp(160px, 28vw, 270px);
+      height: auto;
+      margin: 0 auto 1.1rem;
+      display: block;
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.75));
+      animation: introLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    }
+
+    @keyframes introLogoIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--text-light);
+      opacity: 0;
+      transform: translateY(14px);
+      animation: introTextIn 0.85s ease 0.55s forwards;
+    }
+
+    .intro-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .intro-sub {
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D0D0CA;
+      opacity: 0;
+      animation: introTextIn 0.85s ease 0.78s forwards;
+    }
+
+    @keyframes introTextIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intro-progress {
+      width: min(260px, 72vw);
+      height: 3px;
+      background: rgba(242, 242, 240, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 1.6rem auto 0;
+    }
+
+    .intro-progress span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: introBar 3.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    @keyframes introBar {
+      to { transform: scaleX(1); }
+    }
+
+    .intro-skip {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      z-index: 5;
+      background: rgba(30, 30, 30, 0.82);
+      color: var(--text-light);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 0.5rem 1.05rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .intro-skip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    body.intro-active {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-cover { display: none; }
+      body.intro-active { overflow: auto; }
+    }
+  </style>
 </head>
-<body>
+<body class="intro-active">
+
+  <!-- PORTADA / INTRO ANIMADA CON FOTOS DESTACADAS (data.json) -->
+  <div id="intro-cover" class="intro-cover" role="dialog" aria-label="Portada de bienvenida">
+    <div class="intro-collage" id="intro-collage">
+      <div class="intro-tile">
+        <img src="assets/fotos/OfrendaXVAS.jpg" alt="XV Ana Sofía - Ofrenda" />
+      </div>
+      <div class="intro-tile">
+        <img src="assets/fotos/GraduacionJeni.jpeg" alt="Graduación Técnico Auditora Jeni" />
+      </div>
+      <div class="intro-tile">
+        <img src="assets/fotos/ViernesSantoDrone.jpg" alt="Viernes Santo - Vista Drone" />
+      </div>
+      <div class="intro-tile">
+        <img src="assets/fotos/AP26 (4).jpg" alt="Acto Penitencial" />
+      </div>
+    </div>
+
+    <div class="intro-vignette"></div>
+    <div class="intro-shutter-flash"></div>
+
+    <div class="intro-center">
+      <img src="assets/Recurso 1.png" alt="Arturo Franco" class="intro-logo" />
+      <h2 class="intro-title">Historias que <em>permanecen</em></h2>
+      <p class="intro-sub">Selección destacada · Chiquimula, Guatemala</p>
+      <div class="intro-progress"><span></span></div>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip">Entrar &rarr;</button>
+  </div>
 
   <!-- PRELOADER -->
   <div id="preloader" class="preloader">
@@ -109,36 +349,292 @@
     </div>
   </section>
 
-  <!-- CONTACTO -->
+    <!-- CONTACTO / CHAT DE COTIZACIÓN CONECTADO A TRELLO -->
   <section id="contacto" class="contact" data-theme="dark">
     <div class="container contact-grid reveal">
-      <form id="contact-form" class="contact-form">
-        <input type="text" name="nombre" placeholder="Tu nombre" required />
-        <input type="email" name="email" placeholder="Correo electrónico" required />
-        <select name="servicio" required>
-          <option value="" disabled selected>Selecciona el tipo de sesión o evento</option>
-          <option value="Boda">Boda</option>
-          <option value="XV Años">XV Años</option>
-          <option value="Graduaciones">Graduaciones</option>
-          <option value="Sesiones de Estudio">Sesiones de Estudio</option>
-          <option value="Religión">Religión (Bautizo, Comunión, Ceremonia)</option>
-        </select>
-        <textarea name="mensaje" rows="4" placeholder="Cuéntame fecha, lugar e idea de tu proyecto..." required></textarea>
-        <button type="submit" class="btn-accent">Enviar solicitud</button>
-        <p id="form-status" class="form-status"></p>
-      </form>
+
+      <!-- CHAT INTERACTIVO -->
+      <div class="chat-card" id="quote-chat">
+        <div class="chat-header">
+          <div class="chat-avatar">AF</div>
+          <div>
+            <h3>Arturo Franco</h3>
+            <span>Fotografía y Video · En línea</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <!-- Los mensajes se generan dinámicamente con JS -->
+        </div>
+
+        <form id="chat-input-form" class="chat-input-area">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Escribe tu respuesta..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn-accent" id="chat-send-btn">Enviar</button>
+        </form>
+
+        <div class="chat-footer-wa">
+          <a
+            href="https://wa.me/50259486720?text=Hola%20Arturo%2C%20me%20urge%20consultar%20disponibilidad%20y%20cotizaci%C3%B3n."
+            target="_blank"
+            rel="noopener"
+            class="wa-urgent-btn"
+          >
+            ¿Te urge? Escríbeme al WhatsApp 59486720
+          </a>
+        </div>
+      </div>
 
       <div class="contact-copy">
         <span class="mono-label">HABLEMOS</span>
         <h2>TODA GRAN HISTORIA EMPIEZA CON UNA CONVERSACIÓN.</h2>
-        <p>Escríbeme para verificar disponibilidad de fechas y recibir información sobre paquetes de fotografía y video.</p>
+        <p>Responde estas preguntas rápidas y tu solicitud llegará directo a mi agenda de cotizaciones para darte una respuesta personalizada lo antes posible.</p>
         <ul class="contact-details">
           <li><strong>Ubicación:</strong> Chiquimula y todo el oriente de Guatemala</li>
+          <li><strong>WhatsApp directo:</strong> +502 5948-6720</li>
           <li><strong>Especialidad:</strong> Fotografía &amp; Producción Audiovisual</li>
         </ul>
       </div>
     </div>
   </section>
+
+  <style>
+    .chat-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+      background: #141414;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .chat-header h3 {
+      font-size: 0.98rem;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .chat-header span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .chat-messages {
+      padding: 1.25rem;
+      height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      animation: msgIn 0.25s ease;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #141414;
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-weight: 500;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.9rem 1.1rem;
+      background: #141414;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 0.65rem 1rem;
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .chat-input-area input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chat-footer-wa {
+      padding: 0.7rem 1.1rem;
+      background: #101010;
+      border-top: 1px solid var(--border-dark);
+      text-align: center;
+    }
+
+    .wa-urgent-btn {
+      display: inline-block;
+      color: #4CE08A;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .wa-urgent-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const messagesEl = document.getElementById('chat-messages');
+      const formEl = document.getElementById('chat-input-form');
+      const inputEl = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('chat-send-btn');
+
+      if (!messagesEl || !formEl) return;
+
+      const pasos = [
+        { key: 'nombre', pregunta: '¡Te saluda Arturo Franco Fotografía y Video! 😊 ¿Con quién tengo el gusto?', placeholder: 'Tu nombre completo...' },
+        { key: 'telefono', pregunta: 'Mucho gusto. ¿A qué número de WhatsApp te puedo responder?', placeholder: 'Ej. 5555-5555' },
+        { key: 'fecha', pregunta: '¿Qué fecha tienes en mente para tu sesión o evento?', placeholder: 'Ej. 15 de agosto de 2027' },
+        { key: 'evento', pregunta: '¿Qué tipo de evento es? (Boda, XV años, graduación, estudio, religión...)', placeholder: 'Tipo de evento...' },
+        { key: 'personas', pregunta: '¿Cuántas personas aproximadamente estarán en la sesión o evento?', placeholder: 'Ej. Solo yo / 5 personas / 150 invitados' },
+        { key: 'duracion', pregunta: '¿Cuánto tiempo de cobertura necesitas?', placeholder: 'Ej. 2 horas / Evento completo' },
+        { key: 'busca', pregunta: 'Por último, ¿qué buscas de mí? (Solo foto, solo video, foto + video, drone, etc.)', placeholder: 'Cuéntame qué imaginas...' }
+      ];
+
+      const respuestas = {};
+      let pasoActual = 0;
+
+      function agregarMensaje(texto, tipo = 'bot') {
+        const div = document.createElement('div');
+        div.className = `msg ${tipo === 'bot' ? 'msg-bot' : 'msg-user'}`;
+        div.textContent = texto;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function mostrarPregunta() {
+        const paso = pasos[pasoActual];
+        if (!paso) return;
+        agregarMensaje(paso.pregunta, 'bot');
+        inputEl.placeholder = paso.placeholder;
+      }
+
+      async function finalizarYEnviar() {
+        inputEl.disabled = true;
+        sendBtn.disabled = true;
+        agregarMensaje('Guardando tu solicitud...', 'bot');
+
+        try {
+          const res = await fetch('/api/trello', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(respuestas)
+          });
+
+          if (!res.ok) throw new Error('Error al enviar a Trello');
+
+          agregarMensaje(
+            'Con tus respuestas te contactaré lo antes posible, pero si te urge acá está mi WhatsApp 59486720 para mientras.',
+            'bot'
+          );
+
+          const textoWa = encodeURIComponent(
+            `Hola Arturo, soy ${respuestas.nombre}. Acabo de enviar mi cotización en la web:\n` +
+            `• Fecha: ${respuestas.fecha}\n` +
+            `• Evento: ${respuestas.evento}\n` +
+            `• Personas: ${respuestas.personas}\n` +
+            `• Tiempo: ${respuestas.duracion}\n` +
+            `• Busco: ${respuestas.busca}`
+          );
+
+          const btnWrap = document.createElement('div');
+          btnWrap.style.marginTop = '0.4rem';
+          btnWrap.innerHTML = `<a href="https://wa.me/50259486720?text=${textoWa}" target="_blank" rel="noopener" class="btn-accent" style="font-size:0.8rem;padding:0.55rem 1.1rem;">Abrir mi WhatsApp (59486720) &rarr;</a>`;
+          messagesEl.appendChild(btnWrap);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        } catch (err) {
+          agregarMensaje(
+            'No pude guardar la tarjeta automáticamente en este momento, pero puedes escribirme directo a mi WhatsApp 59486720.',
+            'bot'
+          );
+          inputEl.disabled = false;
+          sendBtn.disabled = false;
+        }
+      }
+
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const valor = inputEl.value.trim();
+        if (!valor) return;
+
+        const paso = pasos[pasoActual];
+        respuestas[paso.key] = valor;
+        agregarMensaje(valor, 'user');
+        inputEl.value = '';
+        pasoActual++;
+
+        if (pasoActual < pasos.length) {
+          setTimeout(mostrarPregunta, 350);
+        } else {
+          setTimeout(finalizarYEnviar, 350);
+        }
+      });
+
+      mostrarPregunta();
+    });
+  </script>
+
 
   <footer class="footer">
     <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
@@ -146,5 +642,51 @@
   </footer>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const cover = document.getElementById('intro-cover');
+      const collage = document.getElementById('intro-collage');
+      const skipBtn = document.getElementById('intro-skip');
+      if (!cover) return;
+
+      let dismissed = false;
+
+      function dismissCover() {
+        if (dismissed) return;
+        dismissed = true;
+        cover.classList.add('flash');
+        setTimeout(() => {
+          cover.classList.add('exit');
+          document.body.classList.remove('intro-active');
+        }, 140);
+        setTimeout(() => cover.remove(), 950);
+      }
+
+      // Sincroniza las destacadas desde data.json si está disponible
+      fetch('data.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((items) => {
+          if (!Array.isArray(items) || !collage) return;
+          const destacadas = items.filter((item) => item && item.destacada && item.imagen).slice(0, 4);
+          if (destacadas.length === 4) {
+            collage.innerHTML = destacadas
+              .map(
+                (item, i) => `
+                  <div class="intro-tile" style="animation-delay:${0.1 + i * 0.14}s">
+                    <img src="${item.imagen}" alt="${item.titulo || 'Foto destacada'}" />
+                  </div>`
+              )
+              .join('');
+          }
+        })
+        .catch(() => {});
+
+      const timer = setTimeout(dismissCover, 3300);
+      skipBtn?.addEventListener('click', () => {
+        clearTimeout(timer);
+        dismissCover();
+      });
+    })();
+  </script>
 </body>
 </html>
