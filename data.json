@@ -7,7 +7,14 @@
     "lugar": "Antigua Guatemala",
     "destacada": false
   },
-  
+  {
+    "titulo": "Promesa y brindis",
+    "categoria": "boda",
+    "imagen": "assets/fotos/boda-02.webp",
+    "equipo": "85mm f/1.8",
+    "lugar": "Chiquimula",
+    "destacada": false
+  },
   {
     "titulo": "XV Ana Sofía",
     "categoria": "xv",
@@ -218,11 +225,36 @@
   },
   {
     "titulo": "Viernes Santo - Vista Drone",
-    "categoria": "religion",
+    "categoria": "drone",
     "imagen": "assets/fotos/ViernesSantoDrone.jpg",
     "equipo": "Drone DJI Mini 2",
     "lugar": "Chiquimula",
     "destacada": true
+  },
+  {
+    "titulo": "Shororagua",
+    "categoria": "drone",
+    "imagen": "assets/fotos/dronetoma.jpg",
+    "equipo": "Drone DJI Lito X1",
+    "lugar": "Shororagua, Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Shororagua",
+    "categoria": "drone",
+    "imagen": "assets/fotos/dronetoma2.jpg",
+    "equipo": "Drone DJI Lito X1",
+    "lugar": "Shororagua, Chiquimula",
+    "destacada": true
+  },
+  {
+    "titulo": "Shororagua",
+    "categoria": "drone",
+    "youtubeId": "8rC14cjtW-o",
+    "video": "assets/Shororagua.mp4",
+    "equipo": "Drone DJI Lito X1",
+    "lugar": "Shororagua",
+    "destacada": false
   },
   {
     "titulo": "Acto Penitencial",

@@ -28,13 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let listaLightbox = [];
   let indiceActual = 0;
 
-  const CATEGORIAS = ['boda', 'xv', 'graduaciones', 'estudio', 'religion'];
+  const CATEGORIAS = ['boda', 'xv', 'graduaciones', 'estudio', 'religion', 'drone'];
   const NOMBRES_CATEGORIA = {
     boda: 'BODA',
     xv: 'XV AÑOS',
     graduaciones: 'GRADUACIONES',
     estudio: 'SESIONES DE ESTUDIO',
-    religion: 'RELIGIÓN'
+    religion: 'RELIGIÓN',
+    drone: 'DRONE'
   };
 
   function escaparHTML(texto = '') {
@@ -44,6 +45,37 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function extraerYoutubeId(valor = '') {
+    const limpio = String(valor || '').trim();
+    if (!limpio) return '';
+    if (/^[a-zA-Z0-9_-]{11}$/.test(limpio)) return limpio;
+
+    try {
+      const url = new URL(limpio);
+      if (url.hostname.includes('youtu.be')) {
+        return url.pathname.replace(/^\/+/, '').split('/')[0] || '';
+      }
+      if (url.searchParams.get('v')) {
+        return url.searchParams.get('v') || '';
+      }
+      const parts = url.pathname.split('/').filter(Boolean);
+      const embedIdx = parts.findIndex((p) => p === 'embed' || p === 'shorts');
+      if (embedIdx >= 0 && parts[embedIdx + 1]) {
+        return parts[embedIdx + 1];
+      }
+    } catch (_) {
+      return limpio;
+    }
+    return '';
+  }
+
+  function obtenerMiniaturaItem(item) {
+    if (item && item.imagen) return item.imagen;
+    const ytId = extraerYoutubeId(item && item.youtubeId);
+    if (ytId) return `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
+    return '';
   }
 
   function evaluarOrientacionImagen(img) {
@@ -86,7 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error('El catálogo debe ser un arreglo [ ... ]');
       }
 
-      todasLasFotos = data.filter((item) => item && typeof item === 'object' && item.imagen);
+      todasLasFotos = data.filter(
+        (item) => item && typeof item === 'object' && (item.imagen || extraerYoutubeId(item.youtubeId))
+      );
 
       if (heroCards) {
         renderHeroCards(todasLasFotos);
@@ -104,7 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tieneGaleria) {
         const primerGrid = document.getElementById('grid-boda');
         if (primerGrid) {
-          primerGrid.innerHTML = '<p style="color:#B5B5B0;">No se pudo cargar data.json. Verifica que el archivo sea válido y que estés sirviendo el sitio desde un servidor.</p>';
+          primerGrid.innerHTML =
+            '<p style="color:#B5B5B0;">No se pudo cargar data.json. Verifica que el archivo sea válido y que estés sirviendo el sitio desde un servidor.</p>';
         }
       }
     }
@@ -112,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Tarjetas flotantes del Hero en index.html
   function renderHeroCards(fotos) {
-    const destacadas = fotos.filter((f) => Boolean(f.destacada)).slice(0, 4);
+    const destacadas = fotos.filter((f) => Boolean(f.destacada) && obtenerMiniaturaItem(f)).slice(0, 4);
     const posiciones = [
       'top: 14%; left: 6%; transform: rotate(-7deg);',
       'top: 16%; right: 7%; transform: rotate(6deg);',
@@ -120,11 +155,15 @@ document.addEventListener('DOMContentLoaded', () => {
       'bottom: 14%; right: 9%; transform: rotate(-6deg);'
     ];
 
-    heroCards.innerHTML = destacadas.map((foto, i) => `
+    heroCards.innerHTML = destacadas
+      .map(
+        (foto, i) => `
       <div class="float-card" style="${posiciones[i] || ''}">
-        <img src="${escaparHTML(foto.imagen)}" alt="${escaparHTML(foto.titulo || 'Fotografía destacada')}">
+        <img src="${escaparHTML(obtenerMiniaturaItem(foto))}" alt="${escaparHTML(foto.titulo || 'Fotografía destacada')}">
       </div>
-    `).join('');
+    `
+      )
+      .join('');
   }
 
   // 4. Renderizar secciones en portafolio.html
@@ -135,22 +174,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const fotosCat = fotos.filter((f) => (f.categoria || '').toLowerCase() === cat);
       if (!fotosCat.length) {
-        contenedor.innerHTML = '<p style="color:#8A8A85; font-size:0.9rem;">Próximamente nuevas fotografías en esta colección.</p>';
+        contenedor.innerHTML =
+          '<p style="color:#8A8A85; font-size:0.9rem;">Próximamente nuevas fotografías en esta colección.</p>';
         return;
       }
 
-      contenedor.innerHTML = fotosCat.map((foto) => {
-        const globalIndex = fotos.indexOf(foto);
-        return `
-          <article class="photo-card" data-global-index="${globalIndex}">
-            <img src="${escaparHTML(foto.imagen)}" alt="${escaparHTML(foto.titulo || cat)}" loading="lazy">
-            <div class="photo-overlay">
-              <span>${escaparHTML(foto.equipo || '')}</span>
-              <h3>${escaparHTML(foto.titulo || '')}</h3>
-            </div>
-          </article>
-        `;
-      }).join('');
+      contenedor.innerHTML = fotosCat
+        .map((foto) => {
+          const globalIndex = fotos.indexOf(foto);
+          const ytId = extraerYoutubeId(foto.youtubeId);
+          const thumb = obtenerMiniaturaItem(foto);
+          const badgeHTML = ytId
+            ? `<span class="video-badge" style="position:absolute;top:12px;right:12px;background:rgba(18,18,18,0.85);color:#F2B705;border:1px solid rgba(242,183,5,0.45);padding:0.2rem 0.55rem;border-radius:999px;font-family:'Space Mono',monospace;font-size:0.68rem;pointer-events:none;">YOUTUBE</span>`
+            : '';
+
+          return `
+            <article class="photo-card ${ytId ? 'is-video' : ''}" data-global-index="${globalIndex}">
+              <img src="${escaparHTML(thumb)}" alt="${escaparHTML(foto.titulo || cat)}" loading="lazy">
+              ${badgeHTML}
+              <div class="photo-overlay">
+                <span>${escaparHTML(foto.equipo || '')}</span>
+                <h3>${escaparHTML(foto.titulo || '')}</h3>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
 
       configurarOrientaciones(contenedor);
     });
@@ -183,9 +232,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    listaLightbox = categoria === 'todos'
-      ? [...todasLasFotos]
-      : todasLasFotos.filter((f) => (f.categoria || '').toLowerCase() === categoria);
+    listaLightbox =
+      categoria === 'todos'
+        ? [...todasLasFotos]
+        : todasLasFotos.filter((f) => (f.categoria || '').toLowerCase() === categoria);
   }
 
   filterBtns.forEach((btn) => {
@@ -207,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. Lightbox
+  // 6. Lightbox (soporta imagen y YouTube)
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
@@ -215,6 +265,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const lbClose = document.getElementById('lb-close');
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
+
+  let lbIframe = null;
+  if (lbImg && lbImg.parentElement) {
+    lbIframe = document.getElementById('lb-youtube') || document.createElement('iframe');
+    lbIframe.id = 'lb-youtube';
+    lbIframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    lbIframe.allowFullscreen = true;
+    lbIframe.style.cssText =
+      'display:none;width:min(88vw,920px);aspect-ratio:16/9;border:1px solid var(--border-dark);border-radius:8px;background:#000;';
+    if (!lbIframe.parentElement) {
+      lbImg.insertAdjacentElement('afterend', lbIframe);
+    }
+  }
+
+  function detenerLightboxVideo() {
+    if (lbIframe) {
+      lbIframe.src = '';
+      lbIframe.style.display = 'none';
+    }
+  }
 
   function abrirLightbox(globalIndex) {
     if (!lightbox || !listaLightbox.length) return;
@@ -229,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function cerrarLightbox() {
     if (!lightbox) return;
+    detenerLightboxVideo();
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -236,11 +308,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function actualizarLightbox() {
     const item = listaLightbox[indiceActual];
-    if (!item || !lbImg) return;
+    if (!item) return;
 
     const catKey = (item.categoria || '').toLowerCase();
-    lbImg.src = item.imagen;
-    lbImg.alt = item.titulo || '';
+    const ytId = extraerYoutubeId(item.youtubeId);
+
+    if (ytId && lbIframe) {
+      if (lbImg) {
+        lbImg.style.display = 'none';
+        lbImg.removeAttribute('src');
+      }
+      lbIframe.style.display = 'block';
+      lbIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&autoplay=1`;
+    } else {
+      detenerLightboxVideo();
+      if (lbImg) {
+        lbImg.style.display = 'block';
+        lbImg.src = obtenerMiniaturaItem(item);
+        lbImg.alt = item.titulo || '';
+      }
+    }
 
     if (lbTitle) {
       lbTitle.textContent = item.titulo || '';
@@ -304,47 +391,55 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.toggle('light-mode', temaActual === 'light' || temaActual === 'warm');
   }
 
-  window.addEventListener('scroll', () => {
-    if (!tickingScroll) {
-      tickingScroll = true;
-      window.requestAnimationFrame(() => {
-        actualizarNavbarTema();
-        tickingScroll = false;
-      });
-    }
-  }, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!tickingScroll) {
+        tickingScroll = true;
+        window.requestAnimationFrame(() => {
+          actualizarNavbarTema();
+          tickingScroll = false;
+        });
+      }
+    },
+    { passive: true }
+  );
 
   actualizarNavbarTema();
 
   // 8. Animación Reveal al hacer scroll
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
 
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('visible'));
   }
 
-  // 9. Formulario de contacto
+  // 9. Formulario de contacto (solo si no estás usando el chat de Trello)
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
 
-  if (contactForm) {
+  if (contactForm && contactForm.id !== 'chat-input-form') {
     contactForm.addEventListener('submit', (e) => {
       const actionUrl = (contactForm.getAttribute('action') || '').trim();
       if (!actionUrl || actionUrl.includes('tu-correo')) {
         e.preventDefault();
         if (formStatus) {
           formStatus.style.color = '#F2B705';
-          formStatus.textContent = 'Solicitud lista. Configura el atributo action del formulario con tu correo o servicio de formularios para recibir envíos.';
+          formStatus.textContent =
+            'Solicitud lista. Configura el atributo action del formulario con tu correo o servicio de formularios para recibir envíos.';
         }
       }
     });
