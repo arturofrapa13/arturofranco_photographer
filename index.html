@@ -217,6 +217,141 @@
       .intro-cover { display: none; }
       body.intro-active { overflow: auto; }
     }
+
+    /* FAQ ACORDEÓN EDITORIAL */
+    .faq-section {
+      padding: 5.5rem 0;
+      background: var(--bg-charcoal, #161616);
+      color: var(--text-light, #F2F2F0);
+      border-top: 1px solid var(--border-dark, rgba(255, 255, 255, 0.1));
+    }
+
+    .faq-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .faq-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin-top: 0.35rem;
+    }
+
+    .faq-head p {
+      max-width: 440px;
+      color: #B5B5B0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .faq-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .faq-tab {
+      background: #111111;
+      color: #D0D0CA;
+      border: 1px solid var(--border-dark, rgba(255, 255, 255, 0.14));
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .faq-tab:hover,
+    .faq-tab.is-active {
+      background: var(--accent, #F2B705);
+      color: #111111;
+      border-color: var(--accent, #F2B705);
+      font-weight: 700;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: #111111;
+      border: 1px solid var(--border-dark, rgba(255, 255, 255, 0.12));
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(242, 183, 5, 0.55);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text-light, #F2F2F0);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .faq-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent, #F2B705);
+      flex-shrink: 0;
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent, #F2B705);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 0 1.35rem 1.25rem 3.1rem;
+      color: #C7C7C1;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .faq-body ul {
+      margin: 0.45rem 0 0 1.1rem;
+    }
+
+    .faq-item.is-hidden {
+      display: none;
+    }
   </style>
 </head>
 <body class="intro-active">
@@ -270,6 +405,7 @@
       <a href="sobre-mi.html">Sobre mí</a>
       <a href="opiniones.html">Opiniones</a>
       <a href="#servicios">Servicios</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a href="#contacto" class="btn-pill">Reservar fecha</a>
   </header>
@@ -349,7 +485,126 @@
     </div>
   </section>
 
-    <!-- CONTACTO / CHAT DE COTIZACIÓN CONECTADO A TRELLO -->
+  <!-- PREGUNTAS FRECUENTES (FAQ) -->
+  <section id="faq" class="faq-section" data-theme="dark">
+    <div class="container">
+      <div class="faq-head reveal">
+        <div>
+          <span class="mono-label">RESOLVER DUDAS</span>
+          <h2>Preguntas <em>frecuentes</em></h2>
+        </div>
+        <p>Condiciones claras de reserva, cobertura, viáticos y entregas para planificar tu evento sin sorpresas.</p>
+      </div>
+
+      <div class="faq-tabs reveal" role="tablist" aria-label="Filtrar preguntas frecuentes">
+        <button type="button" class="faq-tab is-active" data-faq-topic="all">Todas (18)</button>
+        <button type="button" class="faq-tab" data-faq-topic="reservas">Reservas y pagos</button>
+        <button type="button" class="faq-tab" data-faq-topic="cobertura">Cobertura y viáticos</button>
+        <button type="button" class="faq-tab" data-faq-topic="servicios">Paquetes</button>
+        <button type="button" class="faq-tab" data-faq-topic="entregas">Entregas y derechos</button>
+        <button type="button" class="faq-tab" data-faq-topic="logistica">Clima y equipo</button>
+      </div>
+
+      <div class="faq-list reveal" id="faq-list">
+        <details class="faq-item" data-faq-topic="reservas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">01</span><span>¿Con cuánta anticipación debo reservar mi fecha?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Lo ideal es reservar con al menos <strong>3 días hábiles de anticipación</strong>, sujeto a disponibilidad en agenda. Para bodas, XV años o fechas de temporada alta, te recomiendo apartar cuanto antes.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="reservas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">02</span><span>¿Cómo puedo reservar y cuál es el porcentaje de anticipo?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Puedes solicitar tu reserva a través de Instagram, WhatsApp o directamente desde el <strong>chat de cotización en este portafolio</strong>. La fecha queda asegurada con un <strong>50% de anticipo</strong>.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="reservas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">03</span><span>¿Cuáles son los métodos y condiciones de pago?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">El pago se divide en dos partes: <strong>50% de anticipo</strong> para apartar la fecha y el <strong>50% restante un día antes del evento</strong>. Aceptamos <strong>efectivo, transferencia bancaria y tarjeta (POS)</strong> para ambos abonos.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="reservas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">04</span><span>¿Qué sucede si necesito cancelar o reprogramar mi evento?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">En caso de cancelación con <strong>menos de 5 días de anticipación</strong>, el anticipo no es reembolsable. Si necesitas reprogramar, evaluaremos la disponibilidad de la nueva fecha: si está libre, el cambio <strong>no tiene costo adicional</strong>; de no haber disponibilidad, no aplica reintegro.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="cobertura">
+          <summary><span class="faq-q-wrap"><span class="faq-num">05</span><span>¿En qué zonas de Guatemala trabajan?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Realizamos coberturas en <strong>toda Guatemala</strong>. En <strong>Chiquimula, Zacapa y Jutiapa</strong> no se cobran viáticos.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="cobertura">
+          <summary><span class="faq-q-wrap"><span class="faq-num">06</span><span>¿Cómo se calculan los viáticos fuera de esa región?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Nuestros paquetes mantienen el mismo precio sin importar el destino. Fuera de Chiquimula, Zacapa y Jutiapa, únicamente se suman los viáticos calculados según la distancia y las fechas del evento.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="servicios">
+          <summary><span class="faq-q-wrap"><span class="faq-num">07</span><span>¿Qué incluyen las coberturas?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Todos los servicios (fotografía, video, drone y edición) se pueden contratar de forma <strong>individual o en paquete</strong>, adaptándolos a lo que necesite tu evento o sesión.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="servicios">
+          <summary><span class="faq-q-wrap"><span class="faq-num">08</span><span>¿Ofrecen paquetes combinados de fotografía y video?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Sí, contamos con paquetes integrales de fotografía y video. Puedes escribirnos por el chat o WhatsApp para enviarte las opciones disponibles según tu fecha.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="servicios">
+          <summary><span class="faq-q-wrap"><span class="faq-num">09</span><span>¿Ofrecen sesiones previas (pre-boda, save the date, estudio) o impresiones?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Sí. Al confirmar tu contratación, te enviamos un breve formulario para conocer exactamente qué deseas incluir y armar un paquete a la medida de tu evento.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="servicios">
+          <summary><span class="faq-q-wrap"><span class="faq-num">10</span><span>¿Cuántas fotografías finales se entregan?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">La cantidad de fotografías editadas varía según el tipo de evento y el paquete contratado. Al cotizar te detallamos el estimado exacto para tu cobertura.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="servicios">
+          <summary><span class="faq-q-wrap"><span class="faq-num">11</span><span>¿Qué pasa si el evento se extiende más horas de lo contratado?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Si la celebración continúa más allá del tiempo acordado, la cobertura puede extenderse aplicando un cargo por <strong>hora extra</strong>.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="entregas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">12</span><span>¿Cuál es el tiempo de entrega del material?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">
+            <ul>
+              <li><strong>Fotografía:</strong> de <strong>3 a 6 días</strong> posteriores al evento.</li>
+              <li><strong>Video:</strong> de <strong>5 a 10 días</strong> posteriores al evento.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="entregas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">13</span><span>¿Cómo y por qué medio se entrega el material final?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">La entrega digital se realiza mediante galería privada en <strong>Google Drive o Pixieset</strong>. Si deseas fotografías impresas, podemos incluirlas por un costo adicional con <strong>entrega a domicilio</strong>.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="entregas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">14</span><span>¿Entregan fotografías sin editar (archivos RAW / originales)?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">No. Entregamos únicamente las <strong>fotografías finales editadas</strong>, garantizando la estética, color y calidad del estudio.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="entregas">
+          <summary><span class="faq-q-wrap"><span class="faq-num">15</span><span>¿Puedo solicitar que mis fotos no se publiquen en redes sociales o en el portafolio?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Por supuesto. Aunque conservamos los derechos de autor del material, <strong>respetamos plenamente tu privacidad</strong>; solo indícalo y no serán publicadas.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="logistica">
+          <summary><span class="faq-q-wrap"><span class="faq-num">16</span><span>¿Qué ocurre si llueve o el clima impide trabajar?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">En eventos <strong>bajo techo</strong>, la cobertura continúa con normalidad. En eventos <strong>al aire libre</strong> donde el clima impida operar de forma segura, no se procederá y podrás optar por la <strong>devolución del anticipo</strong> o negociar una nueva fecha o una sesión de estudio equivalente.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="logistica">
+          <summary><span class="faq-q-wrap"><span class="faq-num">17</span><span>¿Cuentan con respaldo de equipo durante el evento?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Sí. Por lo general no cubrimos los eventos en solitario; trabajamos con <strong>equipo de apoyo y respaldo</strong> para evitar contratiempos y no perder momentos clave.</div>
+        </details>
+
+        <details class="faq-item" data-faq-topic="logistica">
+          <summary><span class="faq-q-wrap"><span class="faq-num">18</span><span>¿Cómo manejan los permisos o restricciones para tomas con drone?</span></span><span class="faq-icon">+</span></summary>
+          <div class="faq-body">Antes de enviarte el presupuesto final, realizamos una <strong>investigación previa de la locación</strong> para verificar restricciones de vuelo, permisos y condiciones de seguridad.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO / CHAT DE COTIZACIÓN CONECTADO A TRELLO -->
   <section id="contacto" class="contact" data-theme="dark">
     <div class="container contact-grid reveal">
 
@@ -535,6 +790,21 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Filtro de pestañas FAQ
+      const faqTabs = document.querySelectorAll('.faq-tab');
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      faqTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const topic = tab.dataset.faqTopic;
+          faqTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+          faqItems.forEach((item) => {
+            const match = topic === 'all' || item.dataset.faqTopic === topic;
+            item.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
       const messagesEl = document.getElementById('chat-messages');
       const formEl = document.getElementById('chat-input-form');
       const inputEl = document.getElementById('chat-input');
@@ -634,7 +904,6 @@
       mostrarPregunta();
     });
   </script>
-
 
   <footer class="footer">
     <img src="assets/Recurso 1.png" alt="Arturo Franco - Photographer & Videographer" class="footer-logo" />
