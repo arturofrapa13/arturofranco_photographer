@@ -1,5 +1,4 @@
 [
-  // - - - - - - - - - B O D A - - - - - - - - - - - -
   {
     "titulo": "Anillo - Antigua Guatemala",
     "categoria": "boda",
@@ -160,7 +159,6 @@
     "lugar": "Antigua Guatemala",
     "destacada": false
   },
-  // - - - - - - - - XV AÑOS - - - - - - - - - - - 
   {
     "titulo": "XV Ana Sofía",
     "categoria": "xv",
@@ -209,7 +207,6 @@
     "lugar": "Chiquimula",
     "destacada": true
   },
-  // - - - - - - - - - - - GRADUACIONES - - - - - - - - - 
   {
     "titulo": "Nivea García - Graduación FAHUSAC",
     "categoria": "graduaciones",
@@ -274,7 +271,6 @@
     "lugar": "Grand Caporal, Chiquimula",
     "destacada": false
   },
-  // - - - - - - - E S T U D I O - - - - - - 
   {
     "titulo": "Desireh - Estudio",
     "categoria": "estudio",
@@ -419,7 +415,6 @@
     "lugar": "Luz Estudio",
     "destacada": false
   },
-  // - - - - - - -- - - - - RELIGION - - - - - - - - - 
   {
     "titulo": "Confirmación Huberth",
     "categoria": "religion",
@@ -453,10 +448,9 @@
     "destacada": true
   },
   {
-    "titulo": "Shororagua",
+    "titulo": "Shororagua - Video Drone",
     "categoria": "drone",
     "youtubeId": "8rC14cjtW-o",
-    "video": "assets/Shororagua.mp4",
     "equipo": "Drone DJI Lito X1",
     "lugar": "Shororagua",
     "destacada": false
